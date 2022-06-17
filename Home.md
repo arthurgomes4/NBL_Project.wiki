@@ -23,3 +23,4 @@ Robot model with velocity controller, lidar, Clock and TF broadcaster working in
 * [ ] Write a C# script for publishing odometry msgs from  unity to ROS. This is required for move_base's local planner. Position data is already being received from TF. But the local planner needs the current velocity of the robot in addition to position.
 * [ ] Write a C# script for sending IMU data from unity to ROS.
 * [ ] Visualize the lidar in Unity. Best bet is to use something from the unity [visualizations package](https://github.com/Unity-Technologies/ROS-TCP-Connector/blob/main/com.unity.robotics.visualizations/Documentation~/README.md).
+* [ ] Prepare a guide/documentation for ARCL commands and how they can be used.
