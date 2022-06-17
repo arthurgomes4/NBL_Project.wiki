@@ -20,6 +20,6 @@ Robot model with velocity controller, lidar, Clock and TF broadcaster working in
 * [URDF importer](https://github.com/Unity-Technologies/URDF-Importer):  This is a unity package that has been added in the scene via the package manager. It enables a URDF file along with its meshes to be imported driectly into the unity scene as a articulation body.
 
 ## Pending Tasks
-* [] Write a C# script for publishing odometry msgs from  unity to ROS. This is required for move_base's local planner. Position data is already being received from TF. But the local planner needs the current velocity of the robot in addition to position.
-* [] Write a C# script for sending IMU data from unity to ROS.
-* [] Visualize the lidar in Unity. Best bet is to use something from the unity [visualizations package](https://github.com/Unity-Technologies/ROS-TCP-Connector/blob/main/com.unity.robotics.visualizations/Documentation~/README.md).
+* [ ] Write a C# script for publishing odometry msgs from  unity to ROS. This is required for move_base's local planner. Position data is already being received from TF. But the local planner needs the current velocity of the robot in addition to position.
+* [ ] Write a C# script for sending IMU data from unity to ROS.
+* [ ] Visualize the lidar in Unity. Best bet is to use something from the unity [visualizations package](https://github.com/Unity-Technologies/ROS-TCP-Connector/blob/main/com.unity.robotics.visualizations/Documentation~/README.md).
