@@ -1,7 +1,6 @@
-# Project Description
-Keep reading for a detailed explanation of the project along with its different components and dependencies. The project can broadly be divided into a [Unity Section](#unity) and a [ROS section](#ros).
+This page contains a detailed explanation of the project along with its different components and dependencies. The project can broadly be divided into a [Unity Section](#unity) and a [ROS section](#ros). This explanation also assumes that the reader is familiar with ROS and has experience with simulation in gazebo.
 
-### Unity
+## Unity
 The unity game engine is used to simulate the Omron mobile robot in a section of the Nokia Chennai factory. The Unity simulation has several key components required to integrate it with ROS.
 
 * [ROS TCP connector](https://github.com/Unity-Technologies/ROS-TCP-Connector): This is a unity package that has been added in the scene via the editor package manager. It forms one end of the tcp bridge for communication with the ROS side. Apart from the TCP connection, this package also contains C# classes for ROS messages and custom message generation functions. API defined by this package is used by the C# scripts to interact with all things ROS.
@@ -14,3 +13,24 @@ The unity game engine is used to simulate the Omron mobile robot in a section of
     * [Clock Publishing](https://github.com/arthurgomes4/NBL_Project/blob/full_factory/Unity/Omron_LD60/Assets/Scripts/ROSClockPublisher.cs): current sim time is published to `/clock` to sync with ROS nodes.
     * [Lidar Data Publishing](https://github.com/arthurgomes4/NBL_Project/blob/full_factory/Unity/Omron_LD60/Assets/Scripts/LaserScanSensor.cs): Laser scan data is published to `/laser_scan`.
     * [Velocity Control](https://github.com/arthurgomes4/NBL_Project/blob/full_factory/Unity/Omron_LD60/Assets/Scripts/AGVController.cs): The robots velocity is controlled with command input from `/cmd_vel`.
+
+## ROS
+The ROS side consists of the ROS-tcp-endpoint, navstack nodes and RVIZ visualizer.
+* [ROS_tcp_endpoint](https://github.com/arthurgomes4/NBL_Project/tree/full_factory/ROS/ROS-TCP-Endpoint): This ROS package has been cloned from [here](https://github.com/Unity-Technologies/ROS-TCP-Connector). It sets up a TCP endpoint as a ROS node that handles topics and services between unity and ROS. The endpoint is set to operate over `port 10000`, on `local IP 127.0.0.1`. To change the IP address or port edit the [endpoint.launch](https://github.com/arthurgomes4/NBL_Project/blob/full_factory/ROS/ROS-TCP-Endpoint/launch/endpoint.launch) file. OR pass both IP and port as arguments with `roslaunch ros_tcp_endpoint endpoint.launch tcp_ip:="<address>" tcp_port:="<number>"`.
+* [omron_ld60_description](https://github.com/arthurgomes4/NBL_Project/tree/full_factory/ROS/omron_ld60_description): This ROS package contains the Omron LD60 xacro file and is used to load robot description for RVIZ.
+* [omron_ld60_navigation](https://github.com/arthurgomes4/NBL_Project/tree/full_factory/ROS/omron_ld60_navigation): This ROS package contains the launch files and parameters for the nav stack to be implemented.
+* **Nav Stack Setup**:
+    * **move_base**: The motion planner for the robot. move_base also maintains its own costmaps and can function without any mapping node if required.
+        * **Planners**: The global planner used is the [global_planner](http://wiki.ros.org/global_planner). The [dwa_local_planner](http://wiki.ros.org/dwa_local_planner) is the local planner.
+        * **Costmaps**: The costmaps used by move_base are the local and global costmaps. Both are implementations of the [costmap_2d](http://wiki.ros.org/costmap_2d) package. Each costmap contains 3 layers: static, obstacles and inflation, of which static and obstacles layers require input sources.
+            * **static**: is set to receive map updates from the SLAM node over the `/map` topic.
+            * **obstacles**: is set to receive lidar data over the `/laser_scan` topic.
+    * **gmapping**: The SLAM node is provided by this package, although the localization function is not utilized for the project. The gmapping node is solely used for map building. Map updates are published over `/map`.
+    * **explore_lite**: The package for frontier exploration. It Uses move_base's action server to move the robot to the next frontier. Frontiers are calculated from map updates provided by gmapping over `/map`.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/55613848/177374567-5031bfb9-4d66-4c5d-8793-92c7338e391b.png" alt="rqt_graph" width="700"/>
+</p>
+<p align="center">
+RQT graph of entire ROS network.
+</p>
