@@ -20,13 +20,13 @@ The ROS side consists of the ROS-tcp-endpoint, navstack nodes and RVIZ visualize
 * [omron_ld60_description](https://github.com/arthurgomes4/NBL_Project/tree/full_factory/ROS/omron_ld60_description): This ROS package contains the Omron LD60 xacro file and is used to load robot description for RVIZ.
 * [omron_ld60_navigation](https://github.com/arthurgomes4/NBL_Project/tree/full_factory/ROS/omron_ld60_navigation): This ROS package contains the launch files and parameters for the nav stack to be implemented.
 * **Nav Stack Setup**:
-    * **move_base**: The motion planner for the robot. move_base also maintains its own costmaps and can function without any mapping node if required.
+    * **move_base**: The [move_base](http://wiki.ros.org/move_base) package provides the motion planner for the robot. move_base also maintains its own costmaps and can function without any mapping node if required.
         * **Planners**: The global planner used is the [global_planner](http://wiki.ros.org/global_planner). The [dwa_local_planner](http://wiki.ros.org/dwa_local_planner) is the local planner.
         * **Costmaps**: The costmaps used by move_base are the local and global costmaps. Both are implementations of the [costmap_2d](http://wiki.ros.org/costmap_2d) package. Each costmap contains 3 layers: static, obstacles and inflation, of which static and obstacles layers require input sources.
             * **static**: is set to receive map updates from the SLAM node over the `/map` topic.
             * **obstacles**: is set to receive lidar data over the `/laser_scan` topic.
-    * **gmapping**: The SLAM node is provided by this package, although the localization function is not utilized for the project. The gmapping node is solely used for map building. Map updates are published over `/map`.
-    * **explore_lite**: The package for frontier exploration. It Uses move_base's action server to move the robot to the next frontier. Frontiers are calculated from map updates provided by gmapping over `/map`.
+    * **gmapping**: The SLAM node is provided by the [gmapping](http://wiki.ros.org/gmapping) package, although the localization function is not utilized for the project. The gmapping node is solely used for map building. Map updates are published over `/map`.
+    * **explore_lite**: The package used for frontier exploration is [explore_lite](http://wiki.ros.org/explore_lite). It Uses move_base's action server to move the robot to the next frontier. Frontiers are calculated from map updates provided by gmapping over `/map`.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/55613848/177374567-5031bfb9-4d66-4c5d-8793-92c7338e391b.png" alt="rqt_graph" width="700"/>
