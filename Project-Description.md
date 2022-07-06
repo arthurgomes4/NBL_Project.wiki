@@ -34,3 +34,6 @@ The ROS side consists of the ROS-tcp-endpoint, navstack nodes and RVIZ visualize
 <p align="center">
 RQT graph of entire ROS network.
 </p>
+
+## Omron robot model
+The model used in the unity simulation is a modified version of the omron ld60 robot model
