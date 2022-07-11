@@ -20,3 +20,9 @@ The installation instructions for ROS Noetic can be found on the [wiki](http://w
 sudo apt update
 sudo apt install ros-noetic-xacro ros-noetic-move-base ros-noetic-gmapping ros-noetic-explore-lite ros-noetic-rviz
 ```
+### Cloning the Repository
+The entire project, consisting of the unity project and the ROS packages is contained in this repository. The factory model required for the simulation exceeds githubs 100mb file size limit. Hence [git lfs]() must be installed with:
+```
+sudo apt install git-lfs
+``` 
+After installing git-lfs, create a local catkin workspace and clone the repository into the `src` directory. Build and Source the workspace. 
