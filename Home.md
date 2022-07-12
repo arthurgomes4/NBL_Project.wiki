@@ -1,4 +1,4 @@
-## Omron_LD60 Unity-ROS
+## Unity-ROS Omron-LD60
 A unity project containing a 3D simulated scene of the Nokia Chennai Factory is interfaced with ROS packages for path planning, mapping and frontier exploration through TCP based middleware. The Omron LD60 robot is one of the mobile robots used in the factory. The Unity simulation along with the ROS framework is hosted on the same machine running Ubuntu 20.04.
 
 <p align="center">
