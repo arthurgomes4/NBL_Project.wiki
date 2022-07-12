@@ -36,4 +36,17 @@ RQT graph of entire ROS network.
 </p>
 
 ## Omron robot model
-The model used in the unity simulation is a modified version of the omron ld60 robot model
+The model used in the unity simulation is a modified version of the model from the [Omron APAC Repository](https://github.com/OmronAPAC/Omron_LD_ROS_Package/blob/master/src/ld_visualisation/urdf/LD_Platform.urdf.xacro). The model has been modified to add castor wheels and lidar reference frames. The Lidar in simulation is located at the `upper_laser` reference frame. The driving wheels of the robot model are the `right_wheel` and `left_wheel`. There are 4 pivoting castor wheels.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/55613848/178453340-291df70c-d8eb-4876-90a4-fb6206cb80f0.png" width="380"/>  <img src="https://user-images.githubusercontent.com/55613848/178453569-c65762bf-c003-4551-96eb-208ae897a3ac.png" width="400"/>
+</p>
+<p align="center">Fig: Modified Robot Model</p>
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/55613848/178455651-54812e7d-d208-4bda-a145-51b375461617.png"/>
+</p>
+<p align="center">
+Fig: Robot TF Tree
+</p>
+
