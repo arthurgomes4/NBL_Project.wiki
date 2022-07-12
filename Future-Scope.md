@@ -5,4 +5,17 @@ The Ultimate end goal of the Nokia Bell Labs - MIT Project is to implement navig
 <img src="https://user-images.githubusercontent.com/55613848/178469511-3b052eb9-e8e7-4bc7-a17f-88a2eb89b972.png" width="500/>
 </p>
 
+<p align="center">
+<img src="https://user-images.githubusercontent.com/55613848/178475925-ed94dbae-3040-42cd-a787-1dd9ea9f22f4.png"/>
+</p>
+
+<p align="center">
+Fig: Structure of ARCL-ROS interface from the Omron APAC Repository.
+</p>
+
 ### Simulating an ARCL server
+Implementing such an interface in simulation would be beneficial as it would allow almost complete re-usability between simulation and real-life. The same ROS network can be first developed in simulation and then used on the real-life robot. The code from the [Omron_LD_ROS_package](https://github.com/OmronAPAC/Omron_LD_ROS_Package) can be used on the ROS side of the interface. Plugins for the simulation environment of choice would **have to be written** to communicate over sockets and interact with the simulated robot model.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/55613848/178480289-5e53e045-e645-4cd8-83aa-3644fe6d19c3.png" width="500"/>
+</p>
