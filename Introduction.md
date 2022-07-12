@@ -7,5 +7,6 @@ The Nokia Bell Labs - MIT ROS to non-ROS Project is conducted by students of Man
 
 **2022 batch**:
 * [Unity ROS Omron LD60](https://github.com/arthurgomes4/NBL_Project): ROS packages and additional resources for simulating Frontier exploration in the Nokia Chennai Factory with the Omron LD60 mobile robot.
+* [Omron LD60 ROS](https://github.com/arthurgomes4/omron_ld60_ros): ROS package to Control and Simulate the Omron LD-60 AMR in Gazebo.
 
 **This wiki documents the Unity ROS Omron LD60 Project from the 2022 batch.**
