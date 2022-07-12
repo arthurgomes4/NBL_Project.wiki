@@ -29,7 +29,7 @@ The ROS side consists of the ROS-tcp-endpoint, navstack nodes and RVIZ visualize
     * **explore_lite**: The package used for frontier exploration is [explore_lite](http://wiki.ros.org/explore_lite). It Uses move_base's action server to move the robot to the next frontier. Frontiers are calculated from map updates provided by gmapping over `/map`.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/55613848/177374567-5031bfb9-4d66-4c5d-8793-92c7338e391b.png" alt="rqt_graph" width="700"/>
+<img src="https://user-images.githubusercontent.com/55613848/177374567-5031bfb9-4d66-4c5d-8793-92c7338e391b.png" alt="rqt_graph"/>
 </p>
 <p align="center">
 RQT graph of entire ROS network.
