@@ -14,7 +14,7 @@ Fig: Structure of ARCL-ROS interface from the Omron APAC Repository.
 </p>
 
 ### Simulating an ARCL server
-Implementing such an interface in simulation would be beneficial as it would allow almost complete re-usability between simulation and real-life. The same ROS network can be first developed in simulation and then used on the real-life robot. The code from the [Omron_LD_ROS_package](https://github.com/OmronAPAC/Omron_LD_ROS_Package) (The package mentioned above) can be used on the ROS side of the socket-to-socket interface. Plugins for the simulation environment of choice would **have to be written**. These plugins must communicate over sockets and simultaneously interact with the simulated robot model.
+Implementing such an interface in simulation would be beneficial as it would allow almost complete re-usability between simulation and real-life. The same ROS network can be first developed in simulation and then used on the real-life robot. The code from the [Omron_LD_ROS_package](https://github.com/OmronAPAC/Omron_LD_ROS_Package) (The package mentioned above) can be used on the ROS side of the socket-to-socket interface. Plugins for the simulation environment of choice would **have to be written**. These plugins must communicate over sockets with the nodes from the [Omron_LD_ROS_package](https://github.com/OmronAPAC/Omron_LD_ROS_Package). They must also interact with the robot model using simulator API.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/55613848/178480289-5e53e045-e645-4cd8-83aa-3644fe6d19c3.png" width="650"/>
