@@ -6,7 +6,7 @@
 * RViz
 
 ### Ubuntu
-The entire project is run on a single Ubuntu 20.04 Machine. It is recommended to have Ubuntu dual booted. **Note**: This project has **not** been tested on a Ubuntu virtual machine. It should theoretically work on a Virtual machine with a suitable [IP configuration]().
+The entire project is run on a single Ubuntu 20.04 Machine. It is recommended to have Ubuntu dual booted. **Note**: This project has **not** been tested on a Ubuntu virtual machine. It should theoretically work on a Virtual machine with a suitable [IP configuration](https://github.com/arthurgomes4/NBL_Project/wiki/Usage-Instructions#setting-up-the-unity-simulation).
 
 ### Unity Hub
 Follow the [tutorial](https://docs.unity3d.com/hub/manual/InstallHub.html#install-hub-linux) to install the latest version of the unity hub for Ubuntu 20.04. The unity hub is used to install and launch Unity editors.
