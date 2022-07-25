@@ -21,5 +21,5 @@ sudo apt update
 sudo apt install ros-noetic-xacro ros-noetic-move-base ros-noetic-gmapping ros-noetic-explore-lite ros-noetic-rviz
 ```
 ### Cloning the Repository
-The entire project, consisting of the unity project and the ROS packages is contained in this repository. The factory model required for the simulation exceeds githubs 100mb file size limit. Hence [git lfs]() must be installed from [here](https://git-lfs.github.com/).
+The entire project, consisting of the unity project and the ROS packages is contained in this repository. The factory model required for the simulation exceeds githubs 100mb file size limit. Hence git lfs must be installed from [here](https://git-lfs.github.com/).
 After installing git-lfs, create a local catkin workspace and clone the repository into the `src` directory. Build and Source the workspace. 
